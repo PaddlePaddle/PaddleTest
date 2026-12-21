@@ -71,7 +71,12 @@ def test_static():
             startup_program = paddle.static.Program()
             with paddle.static.program_guard(main_program=main_program, startup_program=startup_program):
                 input1 = paddle.static.data(name="x", shape=[3, 2])
-                linear = paddle.nn.Linear(2, 4, weight_attr=paddle.nn.initializer.Constant(value=2.0), bias_attr=None)
+                linear = paddle.nn.Linear(
+                    2,
+                    4,
+                    weight_attr=paddle.nn.initializer.Constant(value=2.0),
+                    bias_attr=paddle.nn.initializer.Constant(value=0.0),
+                )
                 adam = paddle.optimizer.Adam(
                     parameters=[linear.weight, linear.bias], learning_rate=0.01, beta1=0.9, beta2=0.999, epsilon=1e-08
                 )

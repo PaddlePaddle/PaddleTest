@@ -13,7 +13,8 @@ import numpy as np
 paddle.seed(33)
 obj_base = paddle.nn.utils.spectral_norm
 
-obj1 = paddle.nn.Linear(3, 6)
+zero_bias = paddle.nn.initializer.Constant(0.0)
+obj1 = paddle.nn.Linear(3, 6, bias_attr=zero_bias)
 weight1 = np.array(
     [
         [0.72889733, 0.81235313, 0.12548596, 0.64302790, -0.26532084, -0.15424937],
@@ -23,7 +24,7 @@ weight1 = np.array(
 ).astype(np.float32)
 obj1._parameters["weight"].set_value(weight1)
 
-obj2 = paddle.nn.Conv2D(in_channels=3, out_channels=4, kernel_size=[3, 3], stride=1, padding=0)
+obj2 = paddle.nn.Conv2D(in_channels=3, out_channels=4, kernel_size=[3, 3], stride=1, padding=0, bias_attr=zero_bias)
 weight2 = np.array(
     [
         [
@@ -98,7 +99,7 @@ weight2 = np.array(
 ).astype(np.float32)
 obj2._parameters["weight"].set_value(weight2)
 
-obj3 = paddle.nn.Conv1D(in_channels=3, out_channels=4, kernel_size=3, stride=1, padding=0)
+obj3 = paddle.nn.Conv1D(in_channels=3, out_channels=4, kernel_size=3, stride=1, padding=0, bias_attr=zero_bias)
 weight3 = np.array(
     [
         [
