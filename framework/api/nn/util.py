@@ -234,8 +234,8 @@ def ffn(src, encoder_layer, ffn_fc1_act="relu"):
     w1 = encoder_layer.linear1.weight.numpy()
     w2 = encoder_layer.linear2.weight.numpy()
     # fc1
-    x1 = fc(src, w1)
+    x1 = fc(src, w1) + encoder_layer.linear1.bias.numpy()
     x1 = relu(x1)
     # fc2
-    x2 = fc(x1, w2)
+    x2 = fc(x1, w2) + encoder_layer.linear2.bias.numpy()
     return x2
